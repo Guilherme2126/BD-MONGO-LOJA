@@ -1,5 +1,5 @@
 // Seleciona/cria o banco de dados do projeto
-use('ProjetoAV2_TechStoreDB');
+use('ProjetoAV2_Guilherme_TechStoreDB');
 
 // Limpa coleções anteriores caso precise rodar o script várias vezes nos testes
 db.Produtos.drop();
@@ -112,6 +112,54 @@ db.Pedidos.insertMany([
     valor_total: 900.00,
     forma_pagamento: "Boleto",
     status: "Cancelado"
+  }
+]);
+
+// Limpa a coleção Clientes caso rode o script novamente
+db.Clientes.drop();
+
+// Inserindo 1 cliente com insertOne()
+db.Clientes.insertOne({
+  nome: "Mariana Silva",
+  email: "mariana.silva@email.com",
+  cpf: "123.456.789-00",
+  // Documento incorporado (objeto aninhado)
+  endereco: {
+    rua: "Av. Paulista, 1000",
+    cidade: "São Paulo",
+    estado: "SP"
+  },
+  // Array de telefones
+  telefones: ["(11) 99999-1111"],
+  vip: true
+});
+
+// Inserindo múltiplos clientes com insertMany() (demonstrando schema-less)
+db.Clientes.insertMany([
+  {
+    nome: "Pedro Henrique",
+    email: "pedro.h@email.com",
+    cpf: "987.654.321-11",
+    endereco: {
+      rua: "Rua das Flores, 250",
+      cidade: "Campinas",
+      estado: "SP"
+    },
+    telefones: ["(19) 98888-2222", "(19) 3232-4444"],
+    vip: false
+  },
+  {
+    nome: "Tech Solutions LTDA",
+    email: "compras@techsolutions.com.br",
+    // Atributo diferente (CNPJ em vez de CPF) mostrando flexibilidade de esquema
+    cnpj: "12.345.678/0001-99",
+    endereco: {
+      rua: "Av. Faria Lima, 3500",
+      cidade: "São Paulo",
+      estado: "SP"
+    },
+    telefones: ["(11) 3030-5050"],
+    limite_credito: 15000.00
   }
 ]);
 

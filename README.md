@@ -30,4 +30,4 @@ Abra o arquivo `.mongodb.js` no VS Code com a extensão MongoDB e execute todo o
 1. Banco dedicado, duas coleções, uso de `insertOne()` e `insertMany()`, documentos incorporados e arrays.
 2. Consultas com `$gt`, `$in` e projeção no `find()`.
 3. Operações `updateOne`, `updateMany`, `$set`, `$push` e `deleteOne` com filtro seguro.
-4. Dois pipelines com `$match`, `$group`, `$sum`, `$avg`, `$sort` e `$project`.
+4. Dois pipelines com `$match`, `$group`, `$sum`, `$avg`, `$sort` e `$project`
